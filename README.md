@@ -26,6 +26,28 @@ omni diff old.html new.html                            # did the redesign improv
 A perfect script score means the script found nothing, not that it's good. The
 skill requires a screenshot critique (`references/critique.md`) on top.
 
+### Hologram: see it on your real screen before it is built
+
+![The hologram laid over an app, with the panel for the clicked heading](docs/hologram.png)
+
+`omni holo` opens a see-through layer above every app on your desktop. The agent looks at your screen, lays a design
+over what is there, and you change it until it is right. Nothing underneath is touched.
+
+- **Click anything** in the design to change its words, size, space, corners, colors or place. It warns you when a color is hard to read.
+- **Say what feels wrong** in one press: hard to read, too cramped, too busy. The agent works out the fix.
+- **Try it** before it exists: the design's own buttons and fields work.
+- **Draw** a box where something should go, hold **Original** to compare, then **Build this**.
+
+```bash
+omni holo start --target "My app"     # open it for 30 minutes
+omni holo see                         # the agent looks at the real screen
+omni holo reply design.json           # the agent draws
+omni holo wait                        # the agent hears chat, edits and drawings
+```
+
+Linux on Wayland with layer-shell (COSMIC, Sway, Hyprland, KDE). An agent has to be running to answer you.
+Install and design format: [`references/hologram.md`](skills/ui-max/references/hologram.md). What it must do, and how it is tested: [`docs/specs/2026-12-21-hologram.md`](docs/specs/2026-12-21-hologram.md).
+
 ### Install the skill
 
 ```bash

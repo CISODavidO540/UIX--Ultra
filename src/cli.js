@@ -55,6 +55,10 @@ USAGE
       families) from OKLCH presets, light/dark/high-contrast, APCA-validated.
       No args = all presets in themes/presets. --for lists presets fit for a use case.
 
+  omni holo     start|see|wait|reply <design.json>|stop [--minutes 30] [--target "My app"] [--area x,y,w,h]
+      The hologram: lay a design over any app on your real screen and change it
+      by hand or by chat before anything is built. Linux Wayland with layer-shell.
+
   omni specimen [--themes a,b,c] [--css themes/omni-themes.css] [--out dir]
       Theme visual test: every component × state in every theme, screenshots,
       contrast + a11y per theme, missing roles shown as hazard stripes.
@@ -325,6 +329,16 @@ export async function run(argv) {
         console.log(`✔ ${kind}: ${r.line}\n  → ${r.path}`); return;
       }
       const r = await taste.read(); console.log(r.text); console.error(`(${r.path})`); return;
+    }
+    case 'holo': {
+      const holo = await import('./holo/client.js');
+      if (target === 'start') console.log(await holo.start({ minutes: args.minutes ? Number(args.minutes) : 30, target: typeof args.target === 'string' ? args.target : '', out: args.out }));
+      else if (target === 'stop') console.log(await holo.stop());
+      else if (target === 'wait') console.log(JSON.stringify(await holo.wait(), null, 1));
+      else if (target === 'see') console.log(JSON.stringify(await holo.see({ area: args.area }), null, 1));
+      else if (target === 'reply' && args._[2]) console.log(JSON.stringify(await holo.reply(args._[2])));
+      else throw new Error('usage: omni holo start|see|wait|reply <design.json>|stop');
+      return;
     }
     case 'evidence': {
       const ev = await import('./evidence.js');
