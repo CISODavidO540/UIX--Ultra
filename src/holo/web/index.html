@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>{}</title>
+<link rel="stylesheet" href="/holo.css">
+<body>
+<svg hidden><defs>
+  <symbol id="i-edit" viewBox="0 0 20 20"><path d="M4 3l5 13 2-5 5-2z"/></symbol>
+  <symbol id="i-try" viewBox="0 0 20 20"><path d="M6 4l10 6-10 6z"/></symbol>
+  <symbol id="i-draw" viewBox="0 0 20 20"><path d="M3 5h14v10H3zM10 7.5v5M7.5 10h5"/></symbol>
+  <symbol id="i-apps" viewBox="0 0 20 20"><path d="M3 4h9v7H3zM8 11v5h9V8h-5"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 20 20"><path d="M7 4L3 8l4 4M3 8h9a4 4 0 010 8H9"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 20 20"><path d="M2 10s3-5 8-5 8 5 8 5-3 5-8 5-8-5-8-5z"/><circle cx="10" cy="10" r="2.2"/></symbol>
+  <symbol id="i-close" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15"/></symbol>
+</defs></svg>
+<div id="stage"><div id="blocks"></div><i id="gx" class="guide"></i><i id="gy" class="guide"></i><div id="rub"></div></div>
+
+<form id="ask" class="ui" hidden><label for="askin" id="asklab">What goes here?</label><div class="row"><input id="askin" maxlength="200" autocomplete="off"><button class="key lit">Add</button></div></form>
+
+<div id="dock" class="ui" role="toolbar" aria-label="Hologram tools">
+  <i class="grip" title="Drag to move the tools"></i>
+  <div class="bank" id="modes">
+    <button data-m="edit" aria-pressed="true"><svg><use href="#i-edit"/></svg>Edit</button>
+    <button data-m="try" aria-pressed="false"><svg><use href="#i-try"/></svg>Try it</button>
+    <button data-m="draw" aria-pressed="false"><svg><use href="#i-draw"/></svg>Draw</button>
+    <button data-m="off" aria-pressed="false"><svg><use href="#i-apps"/></svg>My apps</button>
+  </div>
+  <label class="dial"><span>Solid</span><input id="op" type="range" min="15" max="100" value="94" aria-label="How solid the hologram looks"></label>
+  <button id="orig" class="key" title="Hold to see what is there now" disabled><svg><use href="#i-eye"/></svg>Original</button>
+  <button id="undo" class="key" disabled><svg><use href="#i-undo"/></svg>Undo</button>
+  <button id="ok" class="key lit" disabled>Build this</button>
+  <button id="x" class="key bare" aria-label="Close the hologram"><svg><use href="#i-close"/></svg></button>
+</div>
+
+<section id="side" class="ui" aria-label="Design with Claude">
+  <header id="lamp" data-s="away"><i></i><span id="st" role="status">Connecting…</span></header>
+  <div id="adjust" hidden></div>
+  <form id="brief" hidden></form>
+  <div id="msgs" aria-live="polite"></div>
+  <form id="say"><textarea id="msg" rows="2" maxlength="8000" aria-label="Message Claude" placeholder="Tell Claude what to change"></textarea><button class="key lit">Send</button></form>
+</section>
+<script type="module" src="/holo.js"></script>
+</body>
+</html>

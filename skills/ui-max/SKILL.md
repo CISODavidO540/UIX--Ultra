@@ -32,6 +32,12 @@ direction you are about to take matches a past "no", change it before you build.
 If it doesn't exist yet it is created from `taste/starter.md` on first read.
 `taste/examples/` has a real profile after two weeks of use, for reference.
 
+## Hologram (show it on their screen first)
+
+When the person wants to see or shape the design before it is built, or says they cannot design, use the hologram:
+`omni holo start`, then follow `references/hologram.md`. It replaces guessing at step 3 and gives step 7 an approved
+design to compare with.
+
 ## Fast path (small tweaks)
 
 For a tweak to an existing UI (one component, a color, a spacing fix): skip
